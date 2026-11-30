@@ -1,0 +1,26 @@
+function blockingDelay() {
+  const start = Date.now();
+  
+  while (Date.now() - start < 2000) {
+   
+  }
+  return "Blocking delay completed after 2 seconds!";
+}
+
+console.log("1. Starting blocking task...");
+console.log("2.", blockingDelay());
+console.log("3. This waits until the blocking task is completely done.");
+
+
+
+function nonBlockingDelay(callback) {
+  setTimeout(() => {
+    callback("Non-blocking delay completed after 2 seconds!");
+  }, 2000);
+}
+
+console.log("1. Starting non-blocking task...");
+nonBlockingDelay((message) => {
+  console.log("3.", message);
+});
+console.log("2. This runs immediately without waiting!");
