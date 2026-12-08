@@ -1,0 +1,527 @@
+# Lesson: DOM Events and Event Handling in JavaScript
+
+---
+
+### **Objective:** By the end of this lesson, you will understand how to use DOM events in JavaScript to create dynamic, interactive web pages. They will also learn how to handle form events, including `submit`, `change`, and `click`, and validate user input.
+
+---
+
+---
+
+### Part 1: Introduction to DOM Events
+
+### 1.1 What are DOM Events?
+
+**Definition:** DOM events are actions that happen on a webpage, often triggered by user interaction. Examples include clicking a button, submitting a form, changing an input value, or pressing a key on the keyboard. These events can be handled using JavaScript to make web pages interactive.
+
+### 1.2 Common DOM Events
+
+Here are some common DOM events that you will frequently encounter:
+
+- **`click`**: Fires when a user clicks on an element.
+- **`submit`**: Fires when a form is submitted.
+- **`change`**: Fires when the value of an `<input>` or `<select>` element changes.
+- **`keydown`**: Fires when a key is pressed on the keyboard.
+- **`focus`**: Fires when an input field gains focus.
+
+### **Example 1: Basic Click Event**
+
+**HTML:**
+
+```html
+<button id="myButton">Click Me</button>
+
+```
+
+**JavaScript:**
+
+```jsx
+const button = document.querySelector('#myButton');
+
+button.addEventListener('click', function() {
+    alert('Button was clicked!');
+});
+
+```
+
+---
+
+### Part 2: Adding and Removing Event Listeners
+
+### 2.1 `addEventListener`
+
+The `addEventListener` method allows you to attach an event handler to an HTML element. This is the preferred way to handle events, as it allows for multiple events to be attached to the same element.
+
+### **Example 2: Click Event with `addEventListener`**
+
+**HTML:**
+
+```html
+<button id="myButton">Click Me</button>
+
+```
+
+**JavaScript:**
+
+```jsx
+document.querySelector('#myButton').addEventListener('click', function() {
+    console.log('Button clicked!');
+});
+
+```
+
+### 2.2 Removing Event Listeners
+
+You can remove an event listener using the `removeEventListener` method. Note that you need to reference the original function, which is why anonymous functions cannot be removed easily.
+
+### **Example 3: Removing Event Listeners**
+
+**HTML:**
+
+```html
+<button id="myButton">Click Me</button>
+<button id="removeButton">Remove Click Event</button>
+
+```
+
+**JavaScript:**
+
+```jsx
+function handleClick() {
+    console.log('Button clicked!');
+}
+
+const button = document.querySelector('#myButton');
+button.addEventListener('click', handleClick);
+
+document.querySelector('#removeButton').addEventListener('click', function() {
+    button.removeEventListener('click', handleClick);
+    console.log('Click event removed.');
+});
+
+```
+
+---
+
+### Part 3: Handling the `change` Event
+
+The `change` event is triggered when the value of an `<input>`, `<textarea>`, or `<select>` element changes.
+
+### **Example 4: Handling the `change` Event**
+
+**HTML:**
+
+```html
+<label for="color">Choose a color:</label>
+<select id="color">
+  <option value="red">Red</option>
+  <option value="blue">Blue</option>
+  <option value="green">Green</option>
+</select>
+<p id="selectedColor">Selected Color: None</p>
+
+```
+
+**JavaScript:**
+
+```jsx
+const colorSelect = document.querySelector('#color');
+const selectedColor = document.querySelector('#selectedColor');
+
+colorSelect.addEventListener('change', function() {
+    selectedColor.textContent = 'Selected Color: ' + colorSelect.value;
+});
+
+```
+
+---
+
+### Part 4: Preventing Default Actions
+
+Sometimes, you want to prevent the default behavior of an event, such as preventing a form from being submitted when the user hits the "Enter" key. You can do this using the `event.preventDefault()` method.
+
+### **Example 5: Preventing Default Form Submission**
+
+**HTML:**
+
+```html
+<form id="myForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name"><br><br>
+    <button type="submit">Submit</button>
+</form>
+<p id="formMessage"></p>
+
+```
+
+**JavaScript:**
+
+```jsx
+document.querySelector('#myForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent the form from submitting
+    document.querySelector('#formMessage').textContent = 'Form submission prevented.';
+});
+
+```
+
+---
+
+### Part 5: Form Validation Using DOM Events
+
+### 5.1 Validating Form Input
+
+Form validation involves checking that the data the user enters is correct before submitting it to the server. Common validations include checking if a required field is empty, whether an email address is valid, or whether passwords match.
+
+### **Example 6: Form Validation**
+
+**HTML:**
+
+```html
+<form id="registrationForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username"><br><br>
+
+    <label for="email">Email:</label>
+    <input type="text" id="email" name="email"><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword"><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="error" style="color: red;"></p>
+
+```
+
+**JavaScript:**
+
+```jsx
+document.querySelector('#registrationForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    const username = document.querySelector('#username').value;
+    const email = document.querySelector('#email').value;
+    const password = document.querySelector('#password').value;
+    const confirmPassword = document.querySelector('#confirmPassword').value;
+    const error = document.querySelector('#error');
+
+    error.textContent = ''; // Clear previous errors
+
+    // Username validation
+    if (username === '') {
+        error.textContent = 'Username is required.';
+        return;
+    }
+
+    // Email validation (basic pattern check)
+		const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+    if (!email.match(emailPattern)) {
+        error.textContent = 'Please enter a valid email address.';
+        return;
+    }
+
+    // Password validation
+    if (password.length < 8) {
+        error.textContent = 'Password must be at least 8 characters long.';
+        return;
+    }
+
+    // Confirm password validation
+    if (password !== confirmPassword) {
+        error.textContent = 'Passwords do not match.';
+        return;
+    }
+
+    // If all validations pass
+    error.textContent = 'Registration successful!';
+});
+
+```
+
+---
+
+### Part 2: Advanced Form Validation with Styling and Focus
+
+In this advanced part of form validation, we'll cover more advanced techniques such as:
+
+1. **Focusing on the first invalid field.**
+2. **Styling input fields based on validation results.**
+3. **Real-time validation using the `input` and `focus` events.**
+4. **Adding custom error messages and using different CSS styles to indicate errors and success.**
+
+### 5.1 Advanced Form Validation
+
+We'll modify the previous example to include these advanced features. Each input field will have real-time validation, and we'll highlight the field in red if it's invalid or in green if it's valid.
+
+---
+
+### Example 7: Advanced Form Validation with Styling and Focus
+
+**HTML:**
+
+```html
+<form id="advancedRegistrationForm">
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username"><br><br>
+
+    <label for="email">Email:</label>
+    <input type="text" id="email" name="email"><br><br>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password"><br><br>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" name="confirmPassword"><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p id="error" style="color: red;"></p>
+<p id="success" style="color: green;"></p>
+
+<style>
+    .valid {
+        border: 2px solid green;
+    }
+    .invalid {
+        border: 2px solid red;
+    }
+</style>
+
+```
+
+**JavaScript:**
+
+```jsx
+const form = document.querySelector('#advancedRegistrationForm');
+const username = document.querySelector('#username');
+const email = document.querySelector('#email');
+const password = document.querySelector('#password');
+const confirmPassword = document.querySelector('#confirmPassword');
+const error = document.querySelector('#error');
+const success = document.querySelector('#success');
+
+// Event listeners for real-time validation
+username.addEventListener('input', validateUsername);
+email.addEventListener('input', validateEmail);
+password.addEventListener('input', validatePassword);
+confirmPassword.addEventListener('input', validateConfirmPassword);
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    // Clear previous messages
+    error.textContent = '';
+    success.textContent = '';
+
+    // Validate fields
+    const isUsernameValid = validateUsername();
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    const isConfirmPasswordValid = validateConfirmPassword();
+
+    // Focus on the first invalid field
+    if (!isUsernameValid) {
+        username.focus();
+        return;
+    } else if (!isEmailValid) {
+        email.focus();
+        return;
+    } else if (!isPasswordValid) {
+        password.focus();
+        return;
+    } else if (!isConfirmPasswordValid) {
+        confirmPassword.focus();
+        return;
+    }
+
+    // If all fields are valid
+    success.textContent = 'Registration successful!';
+});
+
+// Validation functions
+function validateUsername() {
+    if (username.value.trim() === '') {
+        setError(username, 'Username is required.');
+        return false;
+    } else {
+        setSuccess(username);
+        return true;
+    }
+}
+
+function validateEmail() {
+    const emailPattern = /^[^ ]+@[^ ]+\\.[a-z]{2,3}$/;
+    if (!email.value.match(emailPattern)) {
+        setError(email, 'Please enter a valid email address.');
+        return false;
+    } else {
+        setSuccess(email);
+        return true;
+    }
+}
+
+function validatePassword() {
+    if (password.value.length < 8) {
+        setError(password, 'Password must be at least 8 characters long.');
+        return false;
+    } else {
+        setSuccess(password);
+        return true;
+    }
+}
+
+function validateConfirmPassword() {
+    if (confirmPassword.value !== password.value) {
+        setError(confirmPassword, 'Passwords do not match.');
+        return false;
+    } else {
+        setSuccess(confirmPassword);
+        return true;
+    }
+}
+
+// Helper functions for setting error and success
+function setError(element, message) {
+    element.classList.add('invalid');
+    element.classList.remove('valid');
+    error.textContent = message;
+}
+
+function setSuccess(element) {
+    element.classList.add('valid');
+    element.classList.remove('invalid');
+}
+
+```
+
+---
+
+### Explanation of Advanced Features:
+
+1. **Real-Time Validation (`input` Event):**
+    - Each field (username, email, password, and confirm password) is validated as the user types using the `input` event. This helps catch errors before the form is submitted.
+2. **Focusing on the First Invalid Field:**
+    - If the form submission is blocked due to invalid input, we focus on the first invalid field to guide the user where the issue is.
+3. **Error Styling:**
+    - Fields that pass validation receive a green border (`valid` class), and fields with errors receive a red border (`invalid` class).
+4. **Custom Error and Success Messages:**
+    - The `error` paragraph displays custom error messages for each invalid field, and the `success` paragraph displays a success message if all validations pass.
+
+---
+
+---
+
+### Exercise: Interactive Color Picker with Preview and History
+
+**Objective:** Build an interactive color picker tool where users can select colors from an input field, see a real-time preview of the selected color, and keep a history of all the colors they’ve selected. Users should also be able to clear the color history.
+
+---
+
+### Task Breakdown:
+
+1. **Select a Color**:
+    - Users select a color from an input field (`<input type="color">`), and the background of a preview box will change to reflect the chosen color.
+2. **Add to History**:
+    - When the user selects a new color, it will be added to a list showing the color history.
+3. **Clear History**:
+    - Users can click a button to clear the color history.
+
+---
+
+### HTML:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker</title>
+    <style>
+        #colorPreview {
+            width: 200px;
+            height: 200px;
+            margin: 20px 0;
+            border: 1px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #colorHistory {
+            list-style: none;
+            padding: 0;
+        }
+        #colorHistory li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Interactive Color Picker</h1>
+
+    <label for="colorPicker">Choose a color:</label>
+    <input type="color" id="colorPicker">
+
+    <div id="colorPreview">Color Preview</div>
+
+    <h2>Color History</h2>
+    <ul id="colorHistory"></ul>
+
+    <button id="clearHistoryButton">Clear History</button>
+
+    <script src="colorPicker.js"></script>
+
+</body>
+</html>
+
+```
+
+---
+
+### JavaScript (colorPicker.js):
+
+```jsx
+const colorPicker = document.querySelector('#colorPicker');
+const colorPreview = document.querySelector('#colorPreview');
+const colorHistory = document.querySelector('#colorHistory');
+const clearHistoryButton = document.querySelector('#clearHistoryButton');
+
+// Event listener for color changes
+colorPicker.addEventListener('input', function() {
+    const selectedColor = colorPicker.value;
+    colorPreview.style.backgroundColor = selectedColor;
+    addColorToHistory(selectedColor);
+});
+
+// Function to add the selected color to the history
+function addColorToHistory(color) {
+    const li = document.createElement('li');
+    li.textContent = color;
+    li.style.color = color;
+    colorHistory.appendChild(li);
+}
+
+// Event listener for clearing history
+clearHistoryButton.addEventListener('click', function() {
+    colorHistory.innerHTML = ''; // Clear the color history list
+});
+
+```
+
+---
+
+### Key DOM Events Used:
+
+1. **`input` Event**:
+    - The color picker uses the `input` event to detect when the user selects a new color. This event fires as soon as the value of the input changes, even if the form is not submitted.
+2. **`click` Event**:
+    - The "Clear History" button listens for a `click` event and clears the color history when clicked.
+
+---
